@@ -1,20 +1,26 @@
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #09070e;
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 /* HEADER */
 
 .header {
     width: 100%;
-    height: 85px;
+    min-height: 85px;
     padding: 0 7%;
     display: flex;
     align-items: center;
@@ -22,7 +28,7 @@ body {
     background: #0c0912;
     border-bottom: 1px solid #38234d;
     position: relative;
-    z-index: 10;
+    z-index: 100;
 }
 
 .logo {
@@ -41,12 +47,13 @@ body {
     margin-top: 4px;
 }
 
-nav {
+.header nav {
     display: flex;
+    align-items: center;
     gap: 35px;
 }
 
-nav a {
+.header nav a {
     color: #ddd;
     text-decoration: none;
     font-size: 13px;
@@ -55,10 +62,50 @@ nav a {
     transition: 0.3s;
 }
 
-nav a:hover,
-nav a.active {
+.header nav a:hover,
+.header nav a.active {
     color: #b77aff;
 }
+
+/* HAMBURGER */
+
+#menu-check {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #38234d;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    width: 21px;
+    height: 2px;
+    background: #b77aff;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+#menu-check:checked + .menu-toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+#menu-check:checked + .menu-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-check:checked + .menu-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
 
 /* HERO */
 
@@ -70,14 +117,20 @@ nav a.active {
     padding: 70px 8%;
     overflow: hidden;
     background:
-        linear-gradient(90deg, #0a0710 5%, rgba(10,7,16,0.85) 42%, rgba(10,7,16,0.15)),
-        url("img/vetura-hero.jpg") center 55% / cover no-repeat;
+        linear-gradient(
+            90deg,
+            #0a0710 5%,
+            rgba(10,7,16,0.85) 42%,
+            rgba(10,7,16,0.15)
+        ),
+        url("../img/vetura-hero.jpg") center 55% / cover no-repeat;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
     max-width: 600px;
+    width: 100%;
 }
 
 .small-title {
@@ -137,7 +190,9 @@ nav a.active {
     opacity: 0.25;
     right: 10%;
     bottom: 0;
+    pointer-events: none;
 }
+
 
 /* CATEGORIES */
 
@@ -165,11 +220,12 @@ nav a.active {
 
 .category-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
 .category-card {
+    min-width: 0;
     background: #17111f;
     border: 1px solid #38234d;
     border-radius: 8px;
@@ -203,6 +259,7 @@ nav a.active {
 .card-content p {
     color: #aaa;
     font-size: 14px;
+    line-height: 1.6;
     margin-bottom: 25px;
 }
 
@@ -218,11 +275,35 @@ nav a.active {
     color: #b77aff;
 }
 
+
+/* GIF */
+
+.gif-showcase {
+    width: 100%;
+    padding: 65px 7%;
+    background: #09070e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gif-showcase img {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid #38234d;
+    box-shadow: 0 0 30px #803dca33;
+}
+
+
 /* FEATURES */
 
 .features {
     display: flex;
     justify-content: space-around;
+    align-items: center;
     gap: 25px;
     padding: 45px 7%;
     background: #17111f;
@@ -243,7 +324,9 @@ nav a.active {
 .feature p {
     color: #aaa;
     font-size: 13px;
+    line-height: 1.6;
 }
+
 
 /* FOOTER */
 
@@ -268,52 +351,388 @@ footer p {
     margin-top: 10px;
 }
 
-/* MOBILE */
 
-@media (max-width: 850px) {
+/* TABLET */
+
+@media (max-width: 1000px) {
 
     .header {
-        height: auto;
-        padding: 20px;
-        flex-direction: column;
-        gap: 22px;
+        padding: 0 4%;
     }
 
-    nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
+    .header nav {
+        gap: 18px;
     }
 
-    nav a {
+    .header nav a {
         font-size: 11px;
     }
 
-    .hero {
-        min-height: 550px;
-        padding: 50px 7%;
-        background-position: 60% center;
+    .logo {
+        font-size: 21px;
     }
 
     .hero h1 {
-        font-size: 43px;
+        font-size: 52px;
+    }
+
+    .category-container {
+        gap: 15px;
+    }
+
+    .category-card img {
+        height: 190px;
+    }
+
+    .card-content {
+        padding: 18px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .header {
+        min-height: 72px;
+        padding: 12px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo span {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 15px 5% 22px;
+        background: #0c0912;
+        border-bottom: 1px solid #38234d;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    #menu-check:checked ~ nav {
+        display: flex;
+    }
+
+    .header nav a {
+        font-size: 13px;
+        padding: 14px 10px;
+        border-bottom: 1px solid #38234d;
+    }
+
+    .header nav a:last-child {
+        border-bottom: none;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 490px;
+        padding: 65px 6%;
+        background-position: 62% center;
+    }
+
+    .hero-content {
+        max-width: 480px;
+    }
+
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 2px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 7vw, 45px);
+        letter-spacing: 1px;
+    }
+
+    .description {
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: 340px;
+        margin-top: 18px;
+    }
+
+    .hero-button {
+        margin-top: 25px;
+        padding: 13px 22px;
+        font-size: 11px;
+    }
+
+    .purple-light {
+        width: 200px;
+        height: 200px;
+        filter: blur(110px);
+    }
+
+
+    /* CATEGORIES */
+
+    .categories {
+        padding: 55px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading p {
+        font-size: 10px;
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(21px, 5vw, 27px);
+        letter-spacing: 1px;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .category-card img {
+        height: 165px;
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .card-content h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .card-content p {
+        font-size: 12px;
+        margin-bottom: 17px;
+    }
+
+    .card-content a {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+
+    /* GIF */
+
+    .gif-showcase {
+        padding: 40px 5%;
+    }
+
+    .gif-showcase img {
+        border-radius: 7px;
+    }
+
+
+    /* FEATURES */
+
+    .features {
+        padding: 35px 5%;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .feature {
+        flex: 1 1 40%;
+    }
+
+    .feature h3 {
+        font-size: 14px;
+    }
+
+    .feature p {
+        font-size: 12px;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        padding: 32px 12px;
+    }
+
+    footer h2 {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    footer p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 430px;
+        padding: 50px 6%;
+        background-position: 65% center;
+    }
+
+    .small-title {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 9vw, 37px);
+    }
+
+    .description {
+        font-size: 13px;
     }
 
     .category-container {
         grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .category-card img {
+        height: 210px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .card-content h3 {
+        font-size: 19px;
+    }
+
+    .card-content p {
+        font-size: 13px;
+    }
+
+    .card-content a {
+        font-size: 11px;
     }
 
     .features {
         flex-direction: column;
+        gap: 28px;
     }
+
+    .feature {
+        width: 100%;
+    }
+
+    .gif-showcase {
+        padding: 30px 4%;
+    }
+
 }
 
-@media (max-width: 400px) {
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 350px) {
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .logo span {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
     .hero h1 {
-        font-size: 35px;
+        font-size: 29px;
     }
 
     .section-heading h2 {
-        font-size: 25px;
+        font-size: 20px;
     }
-}  
+
+}
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero h1 {
+    animation: fadeLeft 1s ease both;
+}
+
+.hero .description {
+    animation: fadeUp 1.3s ease both;
+}
+
+.hero-button {
+    animation: fadeUp 1.5s ease both;
+}
+.category-card {
+    animation: fadeUp 1s ease both;
+    transition: transform 0.4s ease;
+}
+
+.category-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.category-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.category-card img {
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+.gif-showcase img {
+    transition: transform 0.4s ease;
+}
+
+.gif-showcase img:hover {
+    transform: scale(1.03);
+}

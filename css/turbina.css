@@ -13,6 +13,7 @@ body {
     background: #08060d;
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 /* NAVBAR */
@@ -26,6 +27,8 @@ body {
     justify-content: space-around;
     align-items: center;
     padding: 15px 4%;
+    position: relative;
+    z-index: 100;
 }
 
 .logo {
@@ -36,6 +39,7 @@ body {
     font-weight: 900;
     font-style: italic;
     text-shadow: 0 0 12px #a333ff;
+    animation: logoAppear 0.8s ease;
 }
 
 .logo small {
@@ -52,7 +56,7 @@ body {
     gap: 12px;
 }
 
-.main-header a {
+.main-header nav a {
     color: white;
     text-decoration: none;
     font-size: 14px;
@@ -62,13 +66,35 @@ body {
     transition: 0.3s;
 }
 
-.main-header a:hover,
-.main-header a.active {
+.main-header nav a:hover,
+.main-header nav a.active {
     background: linear-gradient(135deg, #a83cff, #5c13a8);
     box-shadow: 0 0 18px #9a35ff;
 }
 
-/* HERO SECTION */
+/* HAMBURGER */
+
+#menu-toggle {
+    display: none;
+}
+
+.menu-btn {
+    display: none;
+    width: 32px;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-btn span {
+    width: 100%;
+    height: 3px;
+    background: #bd63ff;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* HERO */
 
 .hero {
     min-height: 350px;
@@ -76,6 +102,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 30px;
     background:
     radial-gradient(ellipse at 80% 60%, #501b7c66, transparent 55%),
     linear-gradient(120deg, #08060d, #170b24, #08060d);
@@ -85,6 +112,7 @@ body {
 
 .hero-content {
     z-index: 2;
+    animation: slideLeft 0.9s ease;
 }
 
 .hero-content h3 {
@@ -95,7 +123,7 @@ body {
 }
 
 .hero-content h1 {
-    font-size: 75px;
+    font-size: clamp(48px, 6vw, 75px);
     font-weight: 900;
     font-style: italic;
     letter-spacing: 3px;
@@ -103,7 +131,7 @@ body {
 
 .hero-content h2 {
     color: #a33cff;
-    font-size: 34px;
+    font-size: clamp(22px, 3vw, 34px);
     font-style: italic;
     margin-bottom: 15px;
 }
@@ -113,6 +141,7 @@ body {
     font-size: 17px;
     margin-bottom: 25px;
     max-width: 500px;
+    line-height: 1.6;
 }
 
 .hero-btn {
@@ -128,12 +157,13 @@ body {
 }
 
 .hero-btn:hover {
-    transform: scale(1.05);
+    transform: translateY(-4px) scale(1.04);
     box-shadow: 0 0 30px #bd63ff;
 }
 
 .hero-image {
     width: 48%;
+    animation: imageAppear 1s ease;
 }
 
 .hero-image img {
@@ -141,12 +171,13 @@ body {
     height: 290px;
     object-fit: contain;
     filter: drop-shadow(0 0 20px #9634d9);
+    animation: wheelFloat 4s ease-in-out infinite;
 }
 
 /* PRODUCTS */
 
 .products {
-    padding: 30px 4%;
+    padding: 35px 4%;
 }
 
 .section-title {
@@ -159,6 +190,7 @@ body {
 .section-title h2 {
     font-size: 27px;
     font-style: italic;
+    white-space: nowrap;
 }
 
 .section-title h2:first-letter {
@@ -175,13 +207,14 @@ body {
     color: #c27aff;
     font-size: 13px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
-/* CARDS */
+/* PRODUCT CARDS */
 
 .car-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
 }
 
@@ -195,12 +228,33 @@ body {
     border: 1px solid #7731a9;
     border-radius: 16px;
     box-shadow: 0 0 12px #7623a533;
-    transition: 0.3s;
+    transition: 0.35s;
     overflow: hidden;
+    animation: cardAppear 0.8s ease both;
+}
+
+.car-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.car-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.car-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.car-card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.car-card:nth-child(6) {
+    animation-delay: 0.5s;
 }
 
 .car-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
     border-color: #c05aff;
     box-shadow: 0 0 25px #922bdb88;
 }
@@ -210,6 +264,11 @@ body {
     height: 190px;
     object-fit: contain;
     filter: drop-shadow(0 0 9px #a13be8);
+    transition: 0.4s;
+}
+
+.car-card:hover img {
+    transform: scale(1.08);
 }
 
 .car-info {
@@ -231,6 +290,7 @@ body {
 .car-info p {
     color: #bbb;
     margin-bottom: 12px;
+    font-size: 13px;
 }
 
 .car-info h1 {
@@ -248,6 +308,7 @@ body {
     font-size: 11px;
     font-weight: bold;
     transition: 0.3s;
+    white-space: nowrap;
 }
 
 .car-info a:hover {
@@ -281,30 +342,117 @@ body {
     color: #a9a0b4;
     font-size: 12px;
     letter-spacing: 2px;
+    line-height: 1.6;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 1000px) {
-    .car-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
 
     .main-header {
-        flex-direction: column;
-        gap: 25px;
+        justify-content: space-between;
     }
 
     .main-header ul {
-        flex-wrap: wrap;
-        justify-content: center;
+        gap: 5px;
+    }
+
+    .main-header nav a {
+        font-size: 12px;
+        padding: 11px 10px;
+    }
+
+    .car-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-content h1 {
+        font-size: 60px;
     }
 }
 
-@media (max-width: 650px) {
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .main-header {
+        min-height: 75px;
+        padding: 12px 6%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .logo small {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .menu-btn {
+        display: flex;
+    }
+
+    .main-header nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, #100819, #21102f);
+        border-bottom: 2px solid #7926c9;
+        box-shadow: 0 10px 20px #0008;
+    }
+
+    .main-header nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 15px 6%;
+    }
+
+    .main-header nav a {
+        display: block;
+        width: 100%;
+        padding: 13px 15px;
+        font-size: 13px;
+    }
+
+    #menu-toggle:checked ~ nav ul {
+        display: flex;
+        animation: menuAppear 0.3s ease;
+    }
+
+    #menu-toggle:checked + .menu-btn span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    #menu-toggle:checked + .menu-btn span:nth-child(2) {
+        opacity: 0;
+    }
+
+    #menu-toggle:checked + .menu-btn span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* HERO MOBILE */
+
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 40px 6% 25px;
+        gap: 15px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h3 {
+        font-size: 14px;
+        letter-spacing: 1px;
     }
 
     .hero-content h1 {
@@ -315,8 +463,127 @@ body {
         font-size: 23px;
     }
 
+    .hero-content p {
+        font-size: 14px;
+        margin: 0 auto 20px;
+    }
+
+    .hero-btn {
+        font-size: 12px;
+        padding: 13px 22px;
+    }
+
     .hero-image {
         width: 100%;
+    }
+
+    .hero-image img {
+        height: 220px;
+        max-width: 100%;
+    }
+
+    /* PRODUCTS MOBILE */
+
+    .products {
+        padding: 25px 5%;
+    }
+
+    .section-title {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .section-title h2 {
+        font-size: 21px;
+    }
+
+    .section-title p {
+        font-size: 10px;
+    }
+
+    .car-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .car-card {
+        min-height: 0;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 12px 8px;
+        gap: 5px;
+    }
+
+    .car-card img {
+        width: 100%;
+        height: 125px;
+    }
+
+    .car-info {
+        width: 100%;
+    }
+
+    .car-info h2 {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .car-info h3 {
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .car-info p {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    .car-info h1 {
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .car-info a {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    /* FOOTER MOBILE */
+
+    .footer {
+        padding: 22px 10px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        text-align: center;
+        gap: 18px 8px;
+    }
+
+    .footer div {
+        font-size: 11px;
+    }
+
+    .copyright {
+        font-size: 10px;
+        letter-spacing: 1px;
+        padding: 15px 10px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content h2 {
+        font-size: 19px;
+    }
+
+    .hero-image img {
+        height: 180px;
     }
 
     .car-container {
@@ -324,16 +591,110 @@ body {
     }
 
     .car-card {
-        min-height: 200px;
+        flex-direction: row;
+        text-align: left;
+        min-height: 175px;
+        padding: 12px;
+        gap: 10px;
     }
 
-    .main-header a {
-        font-size: 11px;
-        padding: 10px;
+    .car-card img {
+        width: 48%;
+        height: 145px;
+    }
+
+    .car-info h2 {
+        font-size: 16px;
+    }
+
+    .car-info h3 {
+        font-size: 14px;
+    }
+
+    .car-info h1 {
+        font-size: 21px;
     }
 
     .footer {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ANIMATIONS */
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes imageAppear {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes wheelFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes logoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

@@ -10,10 +10,19 @@
 <body>
 
 <header class="main-header">
+
     <div class="logo">
         <h2>CAR PARTS</h2>
         <span>PERFORMANCE ZONE</span>
     </div>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
 
     <nav>
         <ul>
@@ -24,6 +33,7 @@
             <li><a href="kontakti.html" class="active">KONTAKTI</a></li>
         </ul>
     </nav>
+
 </header>
 
 <main class="contact-section">
@@ -37,7 +47,9 @@
     <div class="contact-container">
 
         <div class="contact-info">
+
             <h2>Le të flasim!</h2>
+
             <p class="info-text">
                 Jemi të gatshëm t'ju ndihmojmë për çdo informacion rreth produkteve tona.
             </p>
@@ -67,6 +79,7 @@
             </div>
 
             <div class="contact-decoration">CAR PARTS</div>
+
         </div>
 
         <form action="landingpage.html" method="post" class="contact-form">
@@ -75,22 +88,39 @@
             <p>Plotësoni të dhënat më poshtë.</p>
 
             <label for="name">Emri dhe mbiemri</label>
-            <input type="text" id="name" name="name"
-                   placeholder="Emri juaj..." required>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Emri juaj..."
+                required
+            >
 
             <label for="email">Email adresa</label>
-            <input type="email" id="email" name="email"
-                   placeholder="Email juaj..." required>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email juaj..."
+                required
+            >
 
             <label for="mesazhi">Mesazhi juaj</label>
-            <textarea id="mesazhi" name="mesazhi"
-                      placeholder="Shkruani mesazhin këtu..." required></textarea>
+            <textarea
+                id="mesazhi"
+                name="mesazhi"
+                placeholder="Shkruani mesazhin këtu..."
+                required
+            ></textarea>
 
-            <button type="submit">DËRGO MESAZHIN <span>➜</span></button>
+            <button type="submit">
+                DËRGO MESAZHIN <span>➜</span>
+            </button>
 
         </form>
 
     </div>
+
 </main>
 
 <footer class="footer">

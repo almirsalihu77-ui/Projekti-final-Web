@@ -18,6 +18,7 @@ body {
 
 .main-header {
     min-height: 95px;
+    position: relative;
     background: linear-gradient(110deg, #090610, #160c22, #080610);
     border-bottom: 2px solid #7926c9;
     box-shadow: 0 0 20px #8124d955;
@@ -67,6 +68,45 @@ body {
     box-shadow: 0 0 18px #9a35ff;
 }
 
+/* HAMBURGER MENU */
+
+#menu-check {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #38234d;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    width: 21px;
+    height: 2px;
+    background: #b77aff;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+#menu-check:checked + .menu-toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+#menu-check:checked + .menu-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-check:checked + .menu-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
 /* HERO SECTION */
 
 .hero {
@@ -76,14 +116,15 @@ body {
     align-items: center;
     justify-content: space-between;
     background:
-    radial-gradient(ellipse at 80% 60%, #501b7c66, transparent 55%),
-    linear-gradient(120deg, #08060d, #170b24, #08060d);
+        radial-gradient(ellipse at 80% 60%, #501b7c66, transparent 55%),
+        linear-gradient(120deg, #08060d, #170b24, #08060d);
     border-bottom: 2px solid #7021ad;
     overflow: hidden;
 }
 
 .hero-content {
     z-index: 2;
+    animation: slideLeft 1s ease both;
 }
 
 .hero-content h3 {
@@ -132,6 +173,7 @@ body {
 
 .hero-image {
     width: 48%;
+    animation: carFloat 4s ease-in-out infinite;
 }
 
 .hero-image img {
@@ -195,6 +237,27 @@ body {
     box-shadow: 0 0 12px #7623a533;
     transition: 0.3s;
     overflow: hidden;
+    animation: fadeUp 0.8s ease both;
+}
+
+.car-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.car-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.car-card:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.car-card:nth-child(5) {
+    animation-delay: 0.6s;
+}
+
+.car-card:nth-child(6) {
+    animation-delay: 0.75s;
 }
 
 .car-card:hover {
@@ -208,6 +271,11 @@ body {
     height: 190px;
     object-fit: contain;
     filter: drop-shadow(0 0 9px #a13be8);
+    transition: transform 0.5s ease;
+}
+
+.car-card:hover img {
+    transform: scale(1.1);
 }
 
 .car-info {
@@ -280,7 +348,43 @@ body {
     letter-spacing: 2px;
 }
 
-/* RESPONSIVE */
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes carFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* TABLET */
 
 @media (max-width: 1000px) {
     .car-container {
@@ -288,20 +392,72 @@ body {
     }
 
     .main-header {
-        flex-direction: column;
-        gap: 25px;
+        justify-content: space-between;
     }
 
-    .main-header ul {
-        flex-wrap: wrap;
-        justify-content: center;
+    .main-header a {
+        padding: 12px 10px;
+        font-size: 12px;
     }
 }
 
-@media (max-width: 650px) {
+/* MOBILE - HAMBURGER */
+
+@media (max-width: 768px) {
+
+    .main-header {
+        min-height: 80px;
+        justify-content: space-between;
+        padding: 12px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .main-header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 10px 5% 20px;
+        background: #0c0912;
+        border-bottom: 2px solid #7926c9;
+        z-index: 100;
+    }
+
+    #menu-check:checked ~ nav {
+        display: block;
+    }
+
+    .main-header ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .main-header ul li {
+        width: 100%;
+    }
+
+    .main-header a {
+        display: block;
+        width: 100%;
+        padding: 15px 12px;
+        font-size: 13px;
+        border-radius: 8px;
+        border-bottom: 1px solid #38234d;
+    }
+
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 35px 5%;
     }
 
     .hero-content h1 {
@@ -314,6 +470,60 @@ body {
 
     .hero-image {
         width: 100%;
+        margin-top: 20px;
+    }
+
+    .hero-image img {
+        height: 230px;
+    }
+
+    .car-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .car-card {
+        flex-direction: column;
+        text-align: center;
+        min-height: 300px;
+    }
+
+    .car-card img {
+        width: 100%;
+        height: 150px;
+    }
+
+    .car-info h2 {
+        font-size: 17px;
+    }
+
+    .car-info h1 {
+        font-size: 22px;
+    }
+
+    .footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .hero-content h3 {
+        font-size: 14px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
     }
 
     .car-container {
@@ -321,16 +531,44 @@ body {
     }
 
     .car-card {
-        min-height: 200px;
+        min-height: 260px;
     }
 
-    .main-header a {
-        font-size: 11px;
-        padding: 10px;
+    .car-card img {
+        height: 160px;
     }
 
-    .footer {
-        flex-direction: column;
-        align-items: center;
+    .section-title {
+        gap: 10px;
+    }
+
+    .section-title h2 {
+        font-size: 21px;
+    }
+
+    .section-title p {
+        font-size: 10px;
+    }
+
+    .footer div {
+        font-size: 13px;
+    }
+
+    .copyright {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
